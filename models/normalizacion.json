@@ -1,0 +1,39 @@
+{
+  "caracteristicas_numericas": [
+    "peatones_15min",
+    "peat_pct_dia",
+    "dist_parada_m",
+    "dist_campus_m",
+    "competidores_100m_calc",
+    "negocios_100m_calc"
+  ],
+  "categorias_tipo_grupo": [
+    "Fotocopias / Impresiones",
+    "Comida",
+    "Bebidas / Café",
+    "Librería / Papelería",
+    "Salud",
+    "Tecnología",
+    "Tienda",
+    "Ropa / Accesorios",
+    "Servicios",
+    "Otro"
+  ],
+  "media": [
+    85.21739196777344,
+    0.25,
+    77.75,
+    339.14129638671875,
+    6.369565010070801,
+    19.521739959716797
+  ],
+  "desviacion": [
+    39.58401107788086,
+    0.09244037419557571,
+    39.86297607421875,
+    253.1707763671875,
+    7.6225152015686035,
+    11.962328910827637
+  ],
+  "pasos": 4
+}
