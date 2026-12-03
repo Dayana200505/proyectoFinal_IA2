@@ -1,0 +1,69 @@
+Prueba: Normalización de las variables
+CONFIG base: {'semilla': 42, 'unidades': 32, 'dropout': 0.3, 'learning_rate': 0.001, 'batch_size': 16, 'epochs': 100, 'patience': 10, 'tipo_capa': 'LSTM', 'activation': 'tanh', 'recurrent_activation': 'sigmoid', 'normalizar': True, 'umbral': 0.5, 'dense_units': 16}
+Partición: fija por zona; semilla independiente=2026.
+
+Valor probado: con normalización (base)
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5816 | épocas=23 | tiempo_s=6.0280
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+con normalización (base) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 6.0280
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6025 | épocas=26 | tiempo_s=9.6604
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+con normalización (base) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 9.6604
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5709 | épocas=25 | tiempo_s=10.1796
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+con normalización (base) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 10.1796
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5841 | épocas=26 | tiempo_s=4.3086
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+con normalización (base) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 4.3086
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5714 | épocas=26 | tiempo_s=7.8196
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+con normalización (base) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 7.8196
+
+Valor probado: sin normalizar
+Métricas de validación | exactitud=0.6176 | precisión=0.6316 | recall=0.6667 | F1=0.6486 | pérdida=0.6613 | épocas=20 | tiempo_s=14.7121
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sin normalizar | 1 | 0.6176 | 0.6316 | 0.6667 | 0.6486 | 0.6613 | 20 | 14.7121
+Métricas de validación | exactitud=0.6176 | precisión=0.6316 | recall=0.6667 | F1=0.6486 | pérdida=0.6680 | épocas=20 | tiempo_s=8.1420
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sin normalizar | 2 | 0.6176 | 0.6316 | 0.6667 | 0.6486 | 0.6680 | 20 | 8.1420
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.6430 | épocas=30 | tiempo_s=11.8795
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sin normalizar | 3 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.6430 | 30 | 11.8795
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.6480 | épocas=70 | tiempo_s=17.5534
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sin normalizar | 4 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.6480 | 70 | 17.5534
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6407 | épocas=39 | tiempo_s=12.8491
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sin normalizar | 5 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6407 | 39 | 12.8491
+
+Tabla ordenada de repeticiones:
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+con normalización (base) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 6.0280
+con normalización (base) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 9.6604
+con normalización (base) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 10.1796
+con normalización (base) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 4.3086
+con normalización (base) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 7.8196
+sin normalizar | 1 | 0.6176 | 0.6316 | 0.6667 | 0.6486 | 0.6613 | 20 | 14.7121
+sin normalizar | 2 | 0.6176 | 0.6316 | 0.6667 | 0.6486 | 0.6680 | 20 | 8.1420
+sin normalizar | 3 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.6430 | 30 | 11.8795
+sin normalizar | 4 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.6480 | 70 | 17.5534
+sin normalizar | 5 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6407 | 39 | 12.8491
+
+Resumen por valor: media +/- desviación estándar muestral (n).
+valor | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+con normalización (base) | 0.6588 +/- 0.0161 | 0.6670 +/- 0.0171 | 0.7111 +/- 0.0248 | 0.6881 +/- 0.0151 | 0.5821 +/- 0.0128 | 25.2000 +/- 1.3038 | 7.5992 +/- 2.4624 | n=5
+sin normalizar | 0.6353 +/- 0.0161 | 0.6493 +/- 0.0175 | 0.6778 +/- 0.0248 | 0.6630 +/- 0.0149 | 0.6522 +/- 0.0119 | 35.8000 +/- 20.6930 | 13.0272 +/- 3.4835 | n=5
+
+Curvas guardadas en: D:\proyectoFinal_IA2\models\resultados\normalizar_curvas.png
+Salida guardada en: D:\proyectoFinal_IA2\models\resultados\normalizar.txt

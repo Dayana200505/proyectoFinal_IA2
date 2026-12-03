@@ -1,0 +1,125 @@
+Prueba: Modificación de épocas y EarlyStopping
+CONFIG base: {'semilla': 42, 'unidades': 32, 'dropout': 0.3, 'learning_rate': 0.001, 'batch_size': 16, 'epochs': 100, 'patience': 10, 'tipo_capa': 'LSTM', 'activation': 'tanh', 'recurrent_activation': 'sigmoid', 'normalizar': True, 'umbral': 0.5, 'dense_units': 16}
+Partición: fija por zona; semilla independiente=2026.
+
+Valor probado: 100 (paciencia 10, base)
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5816 | épocas=23 | tiempo_s=7.5814
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+100 (paciencia 10, base) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 7.5814
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6025 | épocas=26 | tiempo_s=7.3170
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+100 (paciencia 10, base) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 7.3170
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5709 | épocas=25 | tiempo_s=5.1610
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+100 (paciencia 10, base) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 5.1610
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5841 | épocas=26 | tiempo_s=7.4215
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+100 (paciencia 10, base) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 7.4215
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5714 | épocas=26 | tiempo_s=8.7096
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+100 (paciencia 10, base) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 8.7096
+
+Valor probado: 300 (sin EarlyStopping)
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=3.9584 | épocas=300 | tiempo_s=41.1488
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+300 (sin EarlyStopping) | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.9584 | 300 | 41.1488
+Métricas de validación | exactitud=0.7059 | precisión=0.7000 | recall=0.7778 | F1=0.7368 | pérdida=2.9003 | épocas=300 | tiempo_s=40.8755
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+300 (sin EarlyStopping) | 2 | 0.7059 | 0.7000 | 0.7778 | 0.7368 | 2.9003 | 300 | 40.8755
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=3.6195 | épocas=300 | tiempo_s=46.7957
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+300 (sin EarlyStopping) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.6195 | 300 | 46.7957
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=3.6228 | épocas=300 | tiempo_s=44.5042
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+300 (sin EarlyStopping) | 4 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.6228 | 300 | 44.5042
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=3.6785 | épocas=300 | tiempo_s=43.6649
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+300 (sin EarlyStopping) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.6785 | 300 | 43.6649
+
+Valor probado: 20 (paciencia 10)
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5816 | épocas=20 | tiempo_s=6.6465
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+20 (paciencia 10) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 20 | 6.6465
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6025 | épocas=20 | tiempo_s=5.8810
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+20 (paciencia 10) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 20 | 5.8810
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5709 | épocas=20 | tiempo_s=6.0518
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+20 (paciencia 10) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 20 | 6.0518
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5841 | épocas=20 | tiempo_s=5.9637
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+20 (paciencia 10) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 20 | 5.9637
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5714 | épocas=20 | tiempo_s=6.0472
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+20 (paciencia 10) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 20 | 6.0472
+
+Valor probado: 5 (paciencia 10)
+Métricas de validación | exactitud=0.7059 | precisión=0.7857 | recall=0.6111 | F1=0.6875 | pérdida=0.6069 | épocas=5 | tiempo_s=3.9274
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+5 (paciencia 10) | 1 | 0.7059 | 0.7857 | 0.6111 | 0.6875 | 0.6069 | 5 | 3.9274
+Métricas de validación | exactitud=0.6765 | precisión=0.6667 | recall=0.7778 | F1=0.7179 | pérdida=0.6457 | épocas=5 | tiempo_s=2.8095
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+5 (paciencia 10) | 2 | 0.6765 | 0.6667 | 0.7778 | 0.7179 | 0.6457 | 5 | 2.8095
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.6030 | épocas=5 | tiempo_s=3.9196
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+5 (paciencia 10) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.6030 | 5 | 3.9196
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6200 | épocas=5 | tiempo_s=5.6810
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+5 (paciencia 10) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6200 | 5 | 5.6810
+Métricas de validación | exactitud=0.5000 | precisión=0.5200 | recall=0.7222 | F1=0.6047 | pérdida=0.6310 | épocas=5 | tiempo_s=3.4238
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+5 (paciencia 10) | 5 | 0.5000 | 0.5200 | 0.7222 | 0.6047 | 0.6310 | 5 | 3.4238
+
+Tabla ordenada de repeticiones:
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+100 (paciencia 10, base) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 7.5814
+100 (paciencia 10, base) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 7.3170
+100 (paciencia 10, base) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 5.1610
+100 (paciencia 10, base) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 7.4215
+100 (paciencia 10, base) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 8.7096
+300 (sin EarlyStopping) | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.9584 | 300 | 41.1488
+300 (sin EarlyStopping) | 2 | 0.7059 | 0.7000 | 0.7778 | 0.7368 | 2.9003 | 300 | 40.8755
+300 (sin EarlyStopping) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.6195 | 300 | 46.7957
+300 (sin EarlyStopping) | 4 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.6228 | 300 | 44.5042
+300 (sin EarlyStopping) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 3.6785 | 300 | 43.6649
+20 (paciencia 10) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 20 | 6.6465
+20 (paciencia 10) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 20 | 5.8810
+20 (paciencia 10) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 20 | 6.0518
+20 (paciencia 10) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 20 | 5.9637
+20 (paciencia 10) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 20 | 6.0472
+5 (paciencia 10) | 1 | 0.7059 | 0.7857 | 0.6111 | 0.6875 | 0.6069 | 5 | 3.9274
+5 (paciencia 10) | 2 | 0.6765 | 0.6667 | 0.7778 | 0.7179 | 0.6457 | 5 | 2.8095
+5 (paciencia 10) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.6030 | 5 | 3.9196
+5 (paciencia 10) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6200 | 5 | 5.6810
+5 (paciencia 10) | 5 | 0.5000 | 0.5200 | 0.7222 | 0.6047 | 0.6310 | 5 | 3.4238
+
+Resumen por valor: media +/- desviación estándar muestral (n).
+valor | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+100 (paciencia 10, base) | 0.6588 +/- 0.0161 | 0.6670 +/- 0.0171 | 0.7111 +/- 0.0248 | 0.6881 +/- 0.0151 | 0.5821 +/- 0.0128 | 25.2000 +/- 1.3038 | 7.2381 +/- 1.2882 | n=5
+300 (sin EarlyStopping) | 0.6824 +/- 0.0132 | 0.6874 +/- 0.0071 | 0.7333 +/- 0.0248 | 0.7095 +/- 0.0153 | 3.5559 +/- 0.3922 | 300.0000 +/- 0.0000 | 43.3978 +/- 2.4628 | n=5
+20 (paciencia 10) | 0.6588 +/- 0.0161 | 0.6670 +/- 0.0171 | 0.7111 +/- 0.0248 | 0.6881 +/- 0.0151 | 0.5821 +/- 0.0128 | 20.0000 +/- 0.0000 | 6.1181 +/- 0.3036 | n=5
+5 (paciencia 10) | 0.6412 +/- 0.0816 | 0.6613 +/- 0.0950 | 0.7111 +/- 0.0609 | 0.6794 +/- 0.0439 | 0.6213 +/- 0.0175 | 5.0000 +/- 0.0000 | 3.9523 +/- 1.0695 | n=5
+
+Curvas guardadas en: D:\proyectoFinal_IA2\models\resultados\epochs_curvas.png
+Salida guardada en: D:\proyectoFinal_IA2\models\resultados\epochs.txt

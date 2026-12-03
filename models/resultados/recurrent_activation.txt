@@ -1,0 +1,97 @@
+Prueba: Modificación de recurrent_activation
+CONFIG base: {'semilla': 42, 'unidades': 32, 'dropout': 0.3, 'learning_rate': 0.001, 'batch_size': 16, 'epochs': 100, 'patience': 10, 'tipo_capa': 'LSTM', 'activation': 'tanh', 'recurrent_activation': 'sigmoid', 'normalizar': True, 'umbral': 0.5, 'dense_units': 16}
+Partición: fija por zona; semilla independiente=2026.
+
+Valor probado: sigmoid
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5816 | épocas=23 | tiempo_s=3.6723
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sigmoid | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 3.6723
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6025 | épocas=26 | tiempo_s=4.2592
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sigmoid | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 4.2592
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5709 | épocas=25 | tiempo_s=3.1989
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sigmoid | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 3.1989
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5841 | épocas=26 | tiempo_s=3.2531
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sigmoid | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 3.2531
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5714 | épocas=26 | tiempo_s=3.3089
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sigmoid | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 3.3089
+
+Valor probado: hard_sigmoid
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5806 | épocas=24 | tiempo_s=3.2306
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+hard_sigmoid | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5806 | 24 | 3.2306
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6033 | épocas=29 | tiempo_s=3.6053
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+hard_sigmoid | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6033 | 29 | 3.6053
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5689 | épocas=32 | tiempo_s=4.5051
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+hard_sigmoid | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5689 | 32 | 4.5051
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5836 | épocas=27 | tiempo_s=3.5860
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+hard_sigmoid | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5836 | 27 | 3.5860
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5701 | épocas=28 | tiempo_s=4.8524
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+hard_sigmoid | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5701 | 28 | 4.8524
+
+Valor probado: tanh
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5989 | épocas=25 | tiempo_s=4.2658
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+tanh | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5989 | 25 | 4.2658
+Métricas de validación | exactitud=0.7647 | precisión=0.8125 | recall=0.7222 | F1=0.7647 | pérdida=0.5870 | épocas=27 | tiempo_s=3.3284
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+tanh | 2 | 0.7647 | 0.8125 | 0.7222 | 0.7647 | 0.5870 | 27 | 3.3284
+Métricas de validación | exactitud=0.7059 | precisión=0.7222 | recall=0.7222 | F1=0.7222 | pérdida=0.5994 | épocas=26 | tiempo_s=3.3743
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+tanh | 3 | 0.7059 | 0.7222 | 0.7222 | 0.7222 | 0.5994 | 26 | 3.3743
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5382 | épocas=32 | tiempo_s=3.6881
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+tanh | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5382 | 32 | 3.6881
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5390 | épocas=37 | tiempo_s=3.8934
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+tanh | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5390 | 37 | 3.8934
+
+Tabla ordenada de repeticiones:
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+sigmoid | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 3.6723
+sigmoid | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 4.2592
+sigmoid | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 3.1989
+sigmoid | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 3.2531
+sigmoid | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 3.3089
+hard_sigmoid | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5806 | 24 | 3.2306
+hard_sigmoid | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6033 | 29 | 3.6053
+hard_sigmoid | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5689 | 32 | 4.5051
+hard_sigmoid | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5836 | 27 | 3.5860
+hard_sigmoid | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5701 | 28 | 4.8524
+tanh | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5989 | 25 | 4.2658
+tanh | 2 | 0.7647 | 0.8125 | 0.7222 | 0.7647 | 0.5870 | 27 | 3.3284
+tanh | 3 | 0.7059 | 0.7222 | 0.7222 | 0.7222 | 0.5994 | 26 | 3.3743
+tanh | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5382 | 32 | 3.6881
+tanh | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5390 | 37 | 3.8934
+
+Resumen por valor: media +/- desviación estándar muestral (n).
+valor | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+sigmoid | 0.6588 +/- 0.0161 | 0.6670 +/- 0.0171 | 0.7111 +/- 0.0248 | 0.6881 +/- 0.0151 | 0.5821 +/- 0.0128 | 25.2000 +/- 1.3038 | 3.5385 +/- 0.4435 | n=5
+hard_sigmoid | 0.6588 +/- 0.0161 | 0.6670 +/- 0.0171 | 0.7111 +/- 0.0248 | 0.6881 +/- 0.0151 | 0.5813 +/- 0.0138 | 28.0000 +/- 2.9155 | 3.9559 +/- 0.6876 | n=5
+tanh | 0.6941 +/- 0.0446 | 0.7106 +/- 0.0624 | 0.7222 +/- 0.0000 | 0.7153 +/- 0.0307 | 0.5725 +/- 0.0313 | 29.4000 +/- 5.0299 | 3.7100 +/- 0.3877 | n=5
+
+Curvas guardadas en: D:\proyectoFinal_IA2\models\resultados\recurrent_activation_curvas.png
+Salida guardada en: D:\proyectoFinal_IA2\models\resultados\recurrent_activation.txt
