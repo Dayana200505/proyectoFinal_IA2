@@ -2,6 +2,7 @@
 
 import json
 import random
+import time
 from pathlib import Path
 
 import numpy as np
@@ -17,8 +18,23 @@ RUTA_MODELO = DIRECTORIO / "modelo_rnn.keras"
 RUTA_NORMALIZACION = DIRECTORIO / "normalizacion.json"
 RUTA_GRAFICA = DIRECTORIO / "curva_entrenamiento.png"
 
-SEMILLA = 42
 PASOS = 4
+SEMILLA_PARTICION = 2026
+CONFIG = {
+    "semilla": 42,
+    "unidades": 32,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epochs": 100,
+    "patience": 10,
+    "tipo_capa": "LSTM",
+    "activation": "tanh",
+    "recurrent_activation": "sigmoid",
+    "normalizar": True,
+    "umbral": 0.5,
+    "dense_units": 16,
+}
 CARACTERISTICAS_NUMERICAS = (
     "peatones_15min",
     "peat_pct_dia",
@@ -199,19 +215,35 @@ def pesos_de_clase(y):
     }
 
 
-def construir_modelo(tf, forma_entrada):
+def construir_modelo(tf, forma_entrada, config=None):
     """Crea la arquitectura recurrente solicitada."""
+    config = {**CONFIG, **(config or {})}
+    tipo_capa = config["tipo_capa"]
+    capas_recurrentes = {
+        "SimpleRNN": tf.keras.layers.SimpleRNN,
+        "GRU": tf.keras.layers.GRU,
+        "LSTM": tf.keras.layers.LSTM,
+    }
+    if tipo_capa not in capas_recurrentes:
+        raise ValueError(f"Tipo de capa recurrente no reconocido: {tipo_capa}")
+    argumentos = {
+        "units": config["unidades"],
+        "activation": config["activation"],
+    }
+    if tipo_capa != "SimpleRNN":
+        argumentos["recurrent_activation"] = config["recurrent_activation"]
+    recurrente = capas_recurrentes[tipo_capa](**argumentos)
     modelo = tf.keras.Sequential(
         [
             tf.keras.layers.Input(shape=forma_entrada),
-            tf.keras.layers.LSTM(32),
-            tf.keras.layers.Dropout(0.3),
-            tf.keras.layers.Dense(16, activation="relu"),
+            recurrente,
+            tf.keras.layers.Dropout(config["dropout"]),
+            tf.keras.layers.Dense(config["dense_units"], activation="relu"),
             tf.keras.layers.Dense(1, activation="sigmoid"),
         ]
     )
     modelo.compile(
-        optimizer="adam",
+        optimizer=tf.keras.optimizers.Adam(learning_rate=config["learning_rate"]),
         loss="binary_crossentropy",
         metrics=["accuracy"],
     )
@@ -244,25 +276,34 @@ def evaluar_validacion_cruzada(tf, x_numerico, tipos, y, zonas):
     """Genera predicciones fuera de pliegue respetando la separación por zona."""
     predicciones = np.full(len(y), np.nan, dtype=np.float32)
     mejores_epocas = []
-    pliegues = crear_pliegues_por_zona(zonas, numero_pliegues=5, semilla=SEMILLA)
+    pliegues = crear_pliegues_por_zona(
+        zonas, numero_pliegues=5, semilla=SEMILLA_PARTICION
+    )
     for numero, (train, validacion) in enumerate(pliegues, start=1):
-        tf.keras.utils.set_random_seed(SEMILLA + numero)
-        x_norm, _, _ = normalizar_con_entrenamiento(x_numerico, train)
+        tf.keras.utils.set_random_seed(CONFIG["semilla"] + numero)
+        if CONFIG["normalizar"]:
+            x_norm, _, _ = normalizar_con_entrenamiento(x_numerico, train)
+        else:
+            x_norm = x_numerico
         x = agregar_tipo_one_hot(x_norm, tipos)
-        modelo = construir_modelo(tf, x.shape[1:])
-        parada_temprana = tf.keras.callbacks.EarlyStopping(
-            monitor="val_loss",
-            patience=12,
-            restore_best_weights=True,
-        )
+        modelo = construir_modelo(tf, x.shape[1:], CONFIG)
+        callbacks = []
+        if CONFIG["patience"] is not None:
+            callbacks.append(
+                tf.keras.callbacks.EarlyStopping(
+                    monitor="val_loss",
+                    patience=CONFIG["patience"],
+                    restore_best_weights=True,
+                )
+            )
         historial = modelo.fit(
             x[train],
             y[train],
             validation_data=(x[validacion], y[validacion]),
-            epochs=120,
-            batch_size=16,
+            epochs=CONFIG["epochs"],
+            batch_size=_resolver_batch_size(CONFIG["batch_size"], len(train)),
             class_weight=pesos_de_clase(y[train]),
-            callbacks=[parada_temprana],
+            callbacks=callbacks,
             verbose=0,
         )
         predicciones[validacion] = modelo.predict(x[validacion], verbose=0).ravel()
@@ -277,6 +318,111 @@ def evaluar_validacion_cruzada(tf, x_numerico, tipos, y, zonas):
         raise RuntimeError("La validación cruzada no generó todas las predicciones.")
     predicciones_binarias = (predicciones >= 0.5).astype(np.int64)
     return calcular_metricas(y.astype(np.int64), predicciones_binarias), mejores_epocas
+
+
+def _resolver_batch_size(valor, cantidad):
+    if valor == "full":
+        return cantidad
+    if not isinstance(valor, int) or valor < 1:
+        raise ValueError("batch_size debe ser un entero positivo o 'full'.")
+    return valor
+
+
+def _particion_fija(zonas):
+    """Crea una partición 80/20 por zona que no depende de la semilla del modelo."""
+    zonas_unicas = np.unique(zonas)
+    if len(zonas_unicas) < 2:
+        raise ValueError("Se requieren al menos dos zonas para separar los datos.")
+    generador = np.random.default_rng(SEMILLA_PARTICION)
+    zonas_barajadas = generador.permutation(zonas_unicas)
+    cantidad_validacion = max(1, int(round(len(zonas_unicas) * 0.2)))
+    zonas_validacion = zonas_barajadas[:cantidad_validacion]
+    mascara_validacion = np.isin(zonas, zonas_validacion)
+    train = np.flatnonzero(~mascara_validacion)
+    validacion = np.flatnonzero(mascara_validacion)
+    return train, validacion
+
+
+def ejecutar_experimento(**cambios):
+    """Entrena una configuración y devuelve sus métricas de validación."""
+    try:
+        import tensorflow as tf
+    except ImportError as error:
+        raise RuntimeError(
+            "No se encontró TensorFlow. Instala las dependencias con "
+            "'pip install -r requirements.txt'."
+        ) from error
+
+    config = {**CONFIG, **cambios}
+    random.seed(config["semilla"])
+    np.random.seed(config["semilla"])
+    tf.keras.utils.set_random_seed(config["semilla"])
+    try:
+        tf.config.experimental.enable_op_determinism()
+    except (AttributeError, RuntimeError) as error:
+        print(f"AVISO: determinismo de operaciones no disponible: {error}")
+    tf.keras.backend.clear_session()
+
+    x_numerico, tipos, y, zonas = cargar_secuencias(RUTA_EXCEL)
+    train, validacion = _particion_fija(zonas)
+    if np.unique(y[train]).size < 2 or np.unique(y[validacion]).size < 2:
+        raise ValueError(
+            "La partición fija debe contener ambas clases en entrenamiento y "
+            "validación; revisa las etiquetas agrupadas por zona."
+        )
+
+    if config["normalizar"]:
+        x_numerico, _, _ = normalizar_con_entrenamiento(x_numerico, train)
+    x = agregar_tipo_one_hot(x_numerico, tipos)
+    modelo = construir_modelo(tf, x.shape[1:], config)
+    callbacks = []
+    if config["patience"] is not None:
+        callbacks.append(
+            tf.keras.callbacks.EarlyStopping(
+                monitor="val_loss",
+                patience=config["patience"],
+                restore_best_weights=True,
+            )
+        )
+    batch_size = _resolver_batch_size(config["batch_size"], len(train))
+
+    inicio = time.perf_counter()
+    historial = modelo.fit(
+        x[train],
+        y[train],
+        validation_data=(x[validacion], y[validacion]),
+        epochs=config["epochs"],
+        batch_size=batch_size,
+        class_weight=pesos_de_clase(y[train]),
+        callbacks=callbacks,
+        verbose=0,
+        shuffle=True,
+    )
+    duracion = time.perf_counter() - inicio
+    probabilidades = modelo.predict(x[validacion], verbose=0).ravel()
+    metricas = calcular_metricas(
+        y[validacion].astype(np.int64),
+        (probabilidades >= config["umbral"]).astype(np.int64),
+    )
+    metricas.update(
+        {
+            "perdida_final": float(
+                modelo.evaluate(x[validacion], y[validacion], verbose=0)[0]
+            ),
+            "epocas": len(historial.history["loss"]),
+            "tiempo_segundos": duracion,
+            "historial": historial.history,
+            "config": config,
+        }
+    )
+    print(
+        "Métricas de validación | "
+        "exactitud={exactitud:.4f} | precisión={precision:.4f} | "
+        "recall={recall:.4f} | F1={f1:.4f} | "
+        "pérdida={perdida_final:.4f} | épocas={epocas} | "
+        "tiempo_s={tiempo_segundos:.4f}".format(**metricas)
+    )
+    return metricas
 
 
 def guardar_grafica(historial, ruta):
@@ -314,9 +460,9 @@ def entrenar():
             "'pip install -r requirements.txt'."
         ) from error
 
-    random.seed(SEMILLA)
-    np.random.seed(SEMILLA)
-    tf.keras.utils.set_random_seed(SEMILLA)
+    random.seed(CONFIG["semilla"])
+    np.random.seed(CONFIG["semilla"])
+    tf.keras.utils.set_random_seed(CONFIG["semilla"])
 
     x_numerico, tipos, y, zonas = cargar_secuencias(RUTA_EXCEL)
     print(
@@ -334,25 +480,34 @@ def entrenar():
     print(metricas["matriz_confusion"])
 
     indices = np.arange(len(y))
-    x_norm, media, desviacion = normalizar_con_entrenamiento(
-        x_numerico, indices
-    )
+    if CONFIG["normalizar"]:
+        x_norm, media, desviacion = normalizar_con_entrenamiento(
+            x_numerico, indices
+        )
+    else:
+        x_norm = x_numerico.copy()
+        media = np.zeros(x_numerico.shape[-1], dtype=np.float32)
+        desviacion = np.ones(x_numerico.shape[-1], dtype=np.float32)
     x_final = agregar_tipo_one_hot(x_norm, tipos)
-    tf.keras.utils.set_random_seed(SEMILLA)
-    modelo_final = construir_modelo(tf, x_final.shape[1:])
-    parada_temprana = tf.keras.callbacks.EarlyStopping(
-        monitor="loss",
-        patience=12,
-        restore_best_weights=True,
-    )
+    tf.keras.utils.set_random_seed(CONFIG["semilla"])
+    modelo_final = construir_modelo(tf, x_final.shape[1:], CONFIG)
+    callbacks = []
+    if CONFIG["patience"] is not None:
+        callbacks.append(
+            tf.keras.callbacks.EarlyStopping(
+                monitor="loss",
+                patience=CONFIG["patience"],
+                restore_best_weights=True,
+            )
+        )
     epocas_finales = max(1, int(np.median(mejores_epocas)))
     historial = modelo_final.fit(
         x_final,
         y,
         epochs=epocas_finales,
-        batch_size=16,
+        batch_size=_resolver_batch_size(CONFIG["batch_size"], len(indices)),
         class_weight=pesos_de_clase(y),
-        callbacks=[parada_temprana],
+        callbacks=callbacks,
         verbose=1,
         shuffle=True,
     )

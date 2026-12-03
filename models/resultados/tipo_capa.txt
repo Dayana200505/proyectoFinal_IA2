@@ -1,0 +1,97 @@
+Prueba: Modificación del tipo de capa recurrente
+CONFIG base: {'semilla': 42, 'unidades': 32, 'dropout': 0.3, 'learning_rate': 0.001, 'batch_size': 16, 'epochs': 100, 'patience': 10, 'tipo_capa': 'LSTM', 'activation': 'tanh', 'recurrent_activation': 'sigmoid', 'normalizar': True, 'umbral': 0.5, 'dense_units': 16}
+Partición: fija por zona; semilla independiente=2026.
+
+Valor probado: LSTM (base)
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5816 | épocas=23 | tiempo_s=5.8652
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+LSTM (base) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 5.8652
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6025 | épocas=26 | tiempo_s=4.3460
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+LSTM (base) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 4.3460
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5709 | épocas=25 | tiempo_s=6.2356
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+LSTM (base) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 6.2356
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5841 | épocas=26 | tiempo_s=7.2130
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+LSTM (base) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 7.2130
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5714 | épocas=26 | tiempo_s=6.3655
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+LSTM (base) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 6.3655
+
+Valor probado: GRU
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.6386 | épocas=16 | tiempo_s=5.6831
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+GRU | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.6386 | 16 | 5.6831
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5792 | épocas=28 | tiempo_s=6.7055
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+GRU | 2 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5792 | 28 | 6.7055
+Métricas de validación | exactitud=0.6176 | precisión=0.6316 | recall=0.6667 | F1=0.6486 | pérdida=0.5705 | épocas=21 | tiempo_s=6.5373
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+GRU | 3 | 0.6176 | 0.6316 | 0.6667 | 0.6486 | 0.5705 | 21 | 6.5373
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5303 | épocas=30 | tiempo_s=8.1501
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+GRU | 4 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5303 | 30 | 8.1501
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6113 | épocas=18 | tiempo_s=8.4095
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+GRU | 5 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6113 | 18 | 8.4095
+
+Valor probado: SimpleRNN
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.6205 | épocas=15 | tiempo_s=8.2353
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+SimpleRNN | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.6205 | 15 | 8.2353
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6394 | épocas=21 | tiempo_s=7.6449
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+SimpleRNN | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6394 | 21 | 7.6449
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.6250 | épocas=23 | tiempo_s=9.2506
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+SimpleRNN | 3 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6250 | 23 | 9.2506
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5820 | épocas=14 | tiempo_s=5.6650
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+SimpleRNN | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5820 | 14 | 5.6650
+Métricas de validación | exactitud=0.6471 | precisión=0.6875 | recall=0.6111 | F1=0.6471 | pérdida=0.5090 | épocas=35 | tiempo_s=10.3553
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+SimpleRNN | 5 | 0.6471 | 0.6875 | 0.6111 | 0.6471 | 0.5090 | 35 | 10.3553
+
+Tabla ordenada de repeticiones:
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+LSTM (base) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 5.8652
+LSTM (base) | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6025 | 26 | 4.3460
+LSTM (base) | 3 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5709 | 25 | 6.2356
+LSTM (base) | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5841 | 26 | 7.2130
+LSTM (base) | 5 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5714 | 26 | 6.3655
+GRU | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.6386 | 16 | 5.6831
+GRU | 2 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5792 | 28 | 6.7055
+GRU | 3 | 0.6176 | 0.6316 | 0.6667 | 0.6486 | 0.5705 | 21 | 6.5373
+GRU | 4 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5303 | 30 | 8.1501
+GRU | 5 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6113 | 18 | 8.4095
+SimpleRNN | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.6205 | 15 | 8.2353
+SimpleRNN | 2 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6394 | 21 | 7.6449
+SimpleRNN | 3 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.6250 | 23 | 9.2506
+SimpleRNN | 4 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5820 | 14 | 5.6650
+SimpleRNN | 5 | 0.6471 | 0.6875 | 0.6111 | 0.6471 | 0.5090 | 35 | 10.3553
+
+Resumen por valor: media +/- desviación estándar muestral (n).
+valor | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+LSTM (base) | 0.6588 +/- 0.0161 | 0.6670 +/- 0.0171 | 0.7111 +/- 0.0248 | 0.6881 +/- 0.0151 | 0.5821 +/- 0.0128 | 25.2000 +/- 1.3038 | 6.0051 +/- 1.0505 | n=5
+GRU | 0.6588 +/- 0.0263 | 0.6668 +/- 0.0247 | 0.7111 +/- 0.0248 | 0.6882 +/- 0.0235 | 0.5860 +/- 0.0412 | 22.6000 +/- 6.1482 | 7.0971 +/- 1.1508 | n=5
+SimpleRNN | 0.6529 +/- 0.0132 | 0.6643 +/- 0.0197 | 0.7000 +/- 0.0497 | 0.6805 +/- 0.0203 | 0.5952 +/- 0.0526 | 21.6000 +/- 8.4143 | 8.2302 +/- 1.7664 | n=5
+
+Curvas guardadas en: D:\proyectoFinal_IA2\models\resultados\tipo_capa_curvas.png
+Salida guardada en: D:\proyectoFinal_IA2\models\resultados\tipo_capa.txt

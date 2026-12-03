@@ -1,0 +1,67 @@
+Prueba: Modificación de semilla
+CONFIG base: {'semilla': 42, 'unidades': 32, 'dropout': 0.3, 'learning_rate': 0.001, 'batch_size': 16, 'epochs': 100, 'patience': 10, 'tipo_capa': 'LSTM', 'activation': 'tanh', 'recurrent_activation': 'sigmoid', 'normalizar': True, 'umbral': 0.5, 'dense_units': 16}
+Partición: fija por zona; semilla independiente=2026.
+
+Valor probado: 0
+WARNING:tensorflow:From C:\Users\dayan\AppData\Roaming\Python\Python314\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+Métricas de validación | exactitud=0.6765 | precisión=0.6842 | recall=0.7222 | F1=0.7027 | pérdida=0.5117 | épocas=51 | tiempo_s=8.9385
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+0 | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5117 | 51 | 8.9385
+
+Valor probado: 1
+WARNING:tensorflow:5 out of the last 360 calls to <function TensorFlowTrainer._make_function.<locals>.one_step_on_data at 0x000001A0FFCC4300> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5863 | épocas=31 | tiempo_s=6.5940
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+1 | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5863 | 31 | 6.5940
+
+Valor probado: 42 (recomendada)
+WARNING:tensorflow:5 out of the last 220 calls to <function TensorFlowTrainer._make_function.<locals>.one_step_on_data at 0x000001A0FFCA9590> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000001A085CD7110> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000001A085CD7110> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5816 | épocas=23 | tiempo_s=4.7109
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+42 (recomendada) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 4.7109
+
+Valor probado: 12345
+Métricas de validación | exactitud=0.6471 | precisión=0.6667 | recall=0.6667 | F1=0.6667 | pérdida=0.5951 | épocas=24 | tiempo_s=5.7517
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+12345 | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5951 | 24 | 5.7517
+
+Valor probado: 2147483647
+Métricas de validación | exactitud=0.6471 | precisión=0.6500 | recall=0.7222 | F1=0.6842 | pérdida=0.5720 | épocas=27 | tiempo_s=6.7567
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+2147483647 | 1 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5720 | 27 | 6.7567
+
+Tabla ordenada de repeticiones:
+valor | rep | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+----------------------------------------------------------------------------------------------------------------
+0 | 1 | 0.6765 | 0.6842 | 0.7222 | 0.7027 | 0.5117 | 51 | 8.9385
+1 | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5863 | 31 | 6.5940
+42 (recomendada) | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5816 | 23 | 4.7109
+12345 | 1 | 0.6471 | 0.6667 | 0.6667 | 0.6667 | 0.5951 | 24 | 5.7517
+2147483647 | 1 | 0.6471 | 0.6500 | 0.7222 | 0.6842 | 0.5720 | 27 | 6.7567
+
+Resumen por valor: media +/- desviación estándar muestral (n).
+valor | exactitud | precision | recall | F1 | perdida | epocas | tiempo_s
+0 | 0.6765 +/- 0.0000 | 0.6842 +/- 0.0000 | 0.7222 +/- 0.0000 | 0.7027 +/- 0.0000 | 0.5117 +/- 0.0000 | 51.0000 +/- 0.0000 | 8.9385 +/- 0.0000 | n=1
+1 | 0.6471 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.5863 +/- 0.0000 | 31.0000 +/- 0.0000 | 6.5940 +/- 0.0000 | n=1
+42 (recomendada) | 0.6471 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.5816 +/- 0.0000 | 23.0000 +/- 0.0000 | 4.7109 +/- 0.0000 | n=1
+12345 | 0.6471 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.6667 +/- 0.0000 | 0.5951 +/- 0.0000 | 24.0000 +/- 0.0000 | 5.7517 +/- 0.0000 | n=1
+2147483647 | 0.6471 +/- 0.0000 | 0.6500 +/- 0.0000 | 0.7222 +/- 0.0000 | 0.6842 +/- 0.0000 | 0.5720 +/- 0.0000 | 27.0000 +/- 0.0000 | 6.7567 +/- 0.0000 | n=1
+Variación entre las cinco semillas (media +/- desviación estándar):
+exactitud: 0.6529 +/- 0.0132
+precision: 0.6668 +/- 0.0121
+recall: 0.6889 +/- 0.0304
+f1: 0.6774 +/- 0.0161
+perdida_final: 0.5693 +/- 0.0333
+epocas: 31.2000 +/- 11.4978
+tiempo_segundos: 6.5504 +/- 1.5628
+
+Curvas guardadas en: D:\proyectoFinal_IA2\models\resultados\semillas_curvas.png
+Salida guardada en: D:\proyectoFinal_IA2\models\resultados\semillas.txt
